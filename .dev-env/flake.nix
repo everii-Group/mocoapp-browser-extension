@@ -15,10 +15,10 @@
         {
           devShells.default = pkgs.mkShell rec {
             packages = with pkgs; [
-              nodejs_20
+              nodejs_26
               yarn
               hivemind
-            ] ++ lib.optionals (!stdenv.isDarwin) [
+            ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
               # chromium is not packaged for darwin in nixpkgs
               chromium
             ];
